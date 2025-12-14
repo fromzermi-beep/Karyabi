@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پلتفرم کامل خدمات ایذه</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a5fb4;
+            --primary-light: #2d7cd6;
+            --secondary: #e67e22;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light-bg: #f5f9ff;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --border: #e1e8f0;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --worker-color: #3498db;
+            --employer-color: #e67e22;
+        }
+        
+        body {
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* صفحه احراز هویت */
+        .auth-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .auth-box {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+        
+        .auth-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .city-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 5px;
+            margin-top: 20px;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .auth-tab.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .auth-body {
+            padding: 35px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 18px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(26, 95, 180, 0.1);
+        }
+        
+        .form-control.error {
+            border-color: var(--danger);
+        }
+        
+        .error-message {
+            color: var(--danger);
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .success-message {
+            color: var(--success);
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .hint-text {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn {
+            padding: 16px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 95, 180, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 95, 180, 0.25);
+        }
+        
+        .btn-secondary {
+            background: #f8fafc;
+            color: var(--text-dark);
+            border: 2px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background: #eef2f7;
+            border-color: var(--primary-light);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .forgot-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .forgot-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        
+        .forgot-link a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+        
+        /* برنامه اصلی */
+        .app-container {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 18px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .user-avatar:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* ناوبری */
+        .nav-container {
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            margin: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f8fafc;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .nav-tab:hover {
+            background: #eef2f7;
+            color: var(--primary);
+        }
+        
+        .nav-tab.active {
+            background: white;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--danger);
+            color: white;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* صفحات */
+        .page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 25px 50px;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* صفحه خانه */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+        
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #e6f2ff, #d4e6ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .card-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .card-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        /* صفحه کاربران */
+        .search-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 16px 25px 16px 60px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(26, 95, 180, 0.1);
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 20px;
+        }
+        
+        .filter-tabs {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tab {
+            padding: 10px 20px;
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-tab:hover {
+            background: #eef2f7;
+            border-color: var(--primary-light);
+        }
+        
+        .filter-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .users-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .user-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .user-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .user-card.has-unread {
+            border: 2px solid var(--primary);
+            background: linear-gradient(135deg, #ffffff, #f0f7ff);
+        }
+        
+        .user-card.has-unread::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .user-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .user-avatar-card {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e6f2ff, #d4e6ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        
+        .worker-avatar {
+            background: linear-gradient(135deg, #e6f2ff, #d4e6ff);
+            color: var(--worker-color);
+        }
+        
+        .employer-avatar {
+            background: linear-gradient(135deg, #fff0e6, #ffe0cc);
+            color: var(--employer-color);
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .user-type {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .worker-type {
+            background: #e6f2ff;
+            color: var(--worker-color);
+        }
+        
+        .employer-type {
+            background: #fff0e6;
+            color: var(--employer-color);
+        }
+        
+        .user-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .skill-tag {
+            background: #f8fafc;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-light);
+            border: 1px solid var(--border);
+        }
+        
+        .user-stats {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .user-actions .btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 14px;
+            border-radius: 10px;
+        }
+        
+        /* صفحه گفتگوها */
+        .chat-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            height: 700px;
+            display: flex;
+        }
+        
+        .chat-sidebar {
+            width: 350px;
+            border-left: 1px solid var(--border);
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-sidebar-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--border);
+            background: white;
+        }
+        
+        .chat-sidebar-header h3 {
+            font-size: 18px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+        
+        .chat-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .chat-item {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .chat-item:hover {
+            background: #eef2f7;
+        }
+        
+        .chat-item.active {
+            background: linear-gradient(135deg, #e6f2ff, #d4e6ff);
+            border-right: 4px solid var(--primary);
+        }
+        
+        .chat-item.unread {
+            background: #fff8e6;
+        }
+        
+        .chat-item-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .chat-item-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e6f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        .chat-item-info {
+            flex: 1;
+        }
+        
+        .chat-item-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .chat-item-preview {
+            font-size: 14px;
+            color: var(--text-light);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .chat-item-time {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border);
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .chat-header-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e6f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .chat-header-info {
+            flex: 1;
+        }
+        
+        .chat-header-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .chat-header-status {
+            font-size: 14px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .online-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--success);
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .message {
+            max-width: 65%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.sent {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message.received {
+            align-self: flex-start;
+            background: white;
+            color: var(--text-dark);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message-text {
+            line-height: 1.5;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+        
+        .message-time {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 8px;
+            text-align: left;
+        }
+        
+        .message.sent .message-time {
+            text-align: right;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .message.received .message-time {
+            color: var(--text-light);
+        }
+        
+        /* کادر ورودی پیام - عریض‌تر شده */
+        .chat-input-container {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            background: white;
+            position: relative;
+        }
+        
+        .chat-input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        
+        /* تکست‌اریا عریض‌تر */
+        .chat-input-textarea {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            font-size: 16px;
+            resize: none;
+            min-height: 60px;
+            max-height: 150px;
+            line-height: 1.5;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            width: 100%;
+        }
+        
+        .chat-input-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(26, 95, 180, 0.1);
+        }
+        
+        .chat-input-textarea::placeholder {
+            color: var(--text-light);
+        }
+        
+        .chat-input-hint {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 8px;
+            text-align: left;
+        }
+        
+        /* دکمه ارسال کوچک‌تر */
+        .send-button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 80px;
+            height: 60px;
+        }
+        
+        .send-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(26, 95, 180, 0.3);
+        }
+        
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .empty-chat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 40px;
+            color: var(--text-light);
+            text-align: center;
+        }
+        
+        .empty-chat-icon {
+            font-size: 60px;
+            color: #e0e6ed;
+            margin-bottom: 20px;
+        }
+        
+        /* صفحه پروفایل */
+        .profile-header {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e6f2ff, #d4e6ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 48px;
+            color: var(--primary);
+            border: 5px solid white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 25px 0;
+        }
+        
+        .profile-stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .profile-details {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: var(--shadow);
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .detail-section {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--border);
+        }
+        
+        .detail-section h3 {
+            font-size: 18px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .detail-item {
+            margin-bottom: 15px;
+        }
+        
+        .detail-label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .detail-value {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        .privacy-note {
+            font-size: 12px;
+            color: var(--warning);
+            background: #fff8e6;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-right: 3px solid var(--warning);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* نوتیفیکیشن */
+        .notification-toast {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: var(--success);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 400px;
+            display: none;
+            animation: slideInRight 0.4s ease;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification-toast.show {
+            display: flex;
+        }
+        
+        .notification-toast.error {
+            background: var(--danger);
+        }
+        
+        .notification-toast.warning {
+            background: var(--warning);
+        }
+        
+        .notification-toast.info {
+            background: var(--primary);
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 1200px) {
+            .users-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .chat-container {
+                flex-direction: column;
+                height: 800px;
+            }
+            
+            .chat-sidebar {
+                width: 100%;
+                height: 300px;
+                border-left: none;
+                border-bottom: 1px solid var(--border);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .auth-body {
+                padding: 25px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                border-bottom: 1px solid var(--border);
+            }
+            
+            .nav-tab:last-child {
+                border-bottom: none;
+            }
+            
+            .users-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .chat-input-wrapper {
+                flex-direction: column;
+            }
+            
+            .send-button {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- صفحه احراز هویت -->
+    <div class="auth-page" id="authPage">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1>پلتفرم خدمات ایذه</h1>
+                <p>اتصال مستقیم کارگران و کارفرمایان</p>
+                <div class="city-badge">
+                    <i class="fas fa-map-marker-alt"></i> شهر ایذه
+                </div>
+                
+                <div class="auth-tabs">
+                    <div class="auth-tab active" onclick="showAuthTab('login')">ورود</div>
+                    <div class="auth-tab" onclick="showAuthTab('register')">ثبت‌نام</div>
+                    <div class="auth-tab" onclick="showAuthTab('forgot')">فراموشی رمز</div>
+                </div>
+            </div>
+            
+            <!-- فرم ورود -->
+            <div class="auth-body" id="loginForm">
+                <div class="form-group">
+                    <label>شماره موبایل</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                        <input type="tel" class="form-control" id="loginPhone" 
+                               placeholder="مثال: 09370214819"
+                               oninput="formatPhone(this)">
+                    </div>
+                    <div class="hint-text">
+                        <i class="fas fa-info-circle"></i> شماره ۱۱ رقمی با ۰۹ وارد کنید
+                    </div>
+                    <div class="error-message" id="loginPhoneError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>رمز عبور</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" class="form-control" id="loginPassword" 
+                               placeholder="رمز عبور خود را وارد کنید">
+                    </div>
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> ورود به حساب
+                </button>
+                
+                <div class="forgot-link">
+                    <a href="#" onclick="showAuthTab('forgot')">رمز عبور خود را فراموش کرده‌اید؟</a>
+                </div>
+            </div>
+            
+            <!-- فرم ثبت‌نام -->
+            <div class="auth-body" id="registerForm" style="display:none;">
+                <div class="form-group">
+                    <label>نام کامل</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" class="form-control" id="registerName" 
+                               placeholder="نام و نام خانوادگی">
+                    </div>
+                    <div class="error-message" id="registerNameError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>شماره موبایل</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                        <input type="tel" class="form-control" id="registerPhone" 
+                               placeholder="مثال: 09370214819"
+                               oninput="formatPhone(this)">
+                    </div>
+                    <div class="hint-text">
+                        <i class="fas fa-info-circle"></i> شماره ۱۱ رقمی با ۰۹ وارد کنید
+                    </div>
+                    <div class="error-message" id="registerPhoneError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>نوع حساب</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-briefcase"></i>
+                        <select class="form-control" id="registerType">
+                            <option value="worker">کارگر / ارائه‌دهنده خدمات</option>
+                            <option value="employer">کارفرما / مشتری</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>تخصص (برای کارگران)</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-tools"></i>
+                        <input type="text" class="form-control" id="registerSkill" 
+                               placeholder="مثال: نقاشی، لوله‌کشی، برقکاری">
+                    </div>
+                    <div class="hint-text">
+                        <i class="fas fa-lightbulb"></i> حداقل یک تخصص وارد کنید
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>رمز عبور</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" class="form-control" id="registerPassword" 
+                               placeholder="حداقل ۶ کاراکتر">
+                    </div>
+                    <div class="error-message" id="registerPasswordError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>تکرار رمز عبور</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" class="form-control" id="registerConfirmPassword" 
+                               placeholder="تکرار رمز عبور">
+                    </div>
+                    <div class="error-message" id="registerConfirmPasswordError"></div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="register()">
+                    <i class="fas fa-user-plus"></i> ایجاد حساب کاربری
+                </button>
+            </div>
+            
+            <!-- فرم فراموشی رمز -->
+            <div class="auth-body" id="forgotForm" style="display:none;">
+                <div class="form-group">
+                    <label>شماره موبایل</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                        <input type="tel" class="form-control" id="forgotPhone" 
+                               placeholder="شماره موبایل خود را وارد کنید"
+                               oninput="formatPhone(this)">
+                    </div>
+                    <div class="hint-text">
+                        <i class="fas fa-info-circle"></i> شماره ثبت‌نام شده خود را وارد کنید
+                    </div>
+                    <div class="error-message" id="forgotPhoneError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>نام کامل</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" class="form-control" id="forgotName" 
+                               placeholder="نام و نام خانوادگی ثبت‌شده">
+                    </div>
+                    <div class="error-message" id="forgotNameError"></div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="recoverPassword()">
+                    <i class="fas fa-key"></i> بازیابی رمز عبور
+                </button>
+                
+                <div class="success-message" id="recoverySuccess">
+                    رمز عبور شما: <strong id="recoveredPassword"></strong>
+                </div>
+                
+                <div class="forgot-link" style="margin-top: 20px;">
+                    <a href="#" onclick="showAuthTab('login')">بازگشت به صفحه ورود</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- برنامه اصلی -->
+    <div class="app-container" id="appContainer">
+        <!-- هدر -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-handshake fa-2x"></i>
+                    <div>
+                        <h1>پلتفرم خدمات ایذه</h1>
+                        <small>شهر ایذه</small>
+                    </div>
+                </div>
+                
+                <div class="user-menu">
+                    <div id="currentUserInfo"></div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> خروج
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- ناوبری -->
+        <div class="nav-container">
+            <div class="nav-tabs">
+                <div class="nav-tab active" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> خانه
+                </div>
+                <div class="nav-tab" onclick="showPage('users')">
+                    <i class="fas fa-users"></i> کاربران
+                    <span class="notification-badge" id="usersBadge" style="display:none;">0</span>
+                </div>
+                <div class="nav-tab" onclick="showPage('chat')">
+                    <i class="fas fa-comments"></i> گفتگوها
+                    <span class="notification-badge" id="chatBadge" style="display:none;">0</span>
+                </div>
+                <div class="nav-tab" onclick="showPage('profile')">
+                    <i class="fas fa-user"></i> پروفایل
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحات -->
+        <div class="page-container">
+            <!-- صفحه خانه -->
+            <div class="page active" id="homePage">
+                <div class="dashboard">
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-value" id="totalUsers">0</div>
+                        <div class="card-title">کاربر ثبت‌شده</div>
+                        <div class="card-subtitle">در پلتفرم</div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <div class="card-value" id="totalWorkers">0</div>
+                        <div class="card-title">کارگر فعال</div>
+                        <div class="card-subtitle">آماده همکاری</div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="card-value" id="totalEmployers">0</div>
+                        <div class="card-title">کارفرما</div>
+                        <div class="card-subtitle">درخواست‌دهنده</div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="card-value" id="totalMessages">0</div>
+                        <div class="card-title">پیام ارسال‌شده</div>
+                        <div class="card-subtitle">تاکنون</div>
+                    </div>
+                </div>
+                
+                <div style="background:var(--card-bg); border-radius:20px; padding:35px; box-shadow:var(--shadow);">
+                    <h2 style="color:var(--primary); margin-bottom:25px; display:flex; align-items:center; gap:15px;">
+                        <i class="fas fa-bullhorn"></i> راهنمای استفاده
+                    </h2>
+                    
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:25px;">
+                        <div style="background:#f8fafc; padding:25px; border-radius:15px; border:1px solid var(--border);">
+                            <div style="width:60px; height:60px; background:#e6f2ff; border-radius:15px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; font-size:24px; color:var(--primary);">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3 style="color:var(--text-dark); margin-bottom:10px;">جستجوی کاربران</h3>
+                            <p style="color:var(--text-light); line-height:1.6;">کارگر یا کارفرمای مورد نظر خود را بر اساس تخصص و مهارت پیدا کنید</p>
+                        </div>
+                        
+                        <div style="background:#f8fafc; padding:25px; border-radius:15px; border:1px solid var(--border);">
+                            <div style="width:60px; height:60px; background:#fff0e6; border-radius:15px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; font-size:24px; color:var(--secondary);">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <h3 style="color:var(--text-dark); margin-bottom:10px;">شروع گفتگو</h3>
+                            <p style="color:var(--text-light); line-height:1.6;">با کاربران ارتباط مستقیم برقرار کنید و شرایط همکاری را مذاکره کنید</p>
+                        </div>
+                        
+                        <div style="background:#f8fafc; padding:25px; border-radius:15px; border:1px solid var(--border);">
+                            <div style="width:60px; height:60px; background:#e6f7ff; border-radius:15px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; font-size:24px; color:var(--success);">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h3 style="color:var(--text-dark); margin-bottom:10px;">اتصال و همکاری</h3>
+                            <p style="color:var(--text-light); line-height:1.6;">پروژه‌های خود را با بهترین و معتمدترین افراد انجام دهید</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- صفحه کاربران -->
+            <div class="page" id="usersPage">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="جستجوی کاربر بر اساس نام، تخصص یا شهر..." 
+                               oninput="searchUsers()">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    
+                    <div class="filter-tabs">
+                        <div class="filter-tab active" onclick="filterUsers('all')">همه</div>
+                        <div class="filter-tab" onclick="filterUsers('worker')">کارگران</div>
+                        <div class="filter-tab" onclick="filterUsers('employer')">کارفرمایان</div>
+                        <div class="filter-tab" onclick="filterUsers('online')">آنلاین</div>
+                    </div>
+                </div>
+                
+                <div class="users-grid" id="usersList">
+                    <!-- کاربران اینجا نمایش داده می‌شوند -->
+                </div>
+            </div>
+            
+            <!-- صفحه گفتگوها -->
+            <div class="page" id="chatPage">
+                <div class="chat-container">
+                    <!-- سایدبار گفتگوها -->
+                    <div class="chat-sidebar">
+                        <div class="chat-sidebar-header">
+                            <h3>گفتگوهای من</h3>
+                            <div class="search-box">
+                                <input type="text" id="chatSearch" placeholder="جستجوی در گفتگوها..." oninput="searchChats()">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-list" id="chatList">
+                            <!-- لیست گفتگوها اینجا نمایش داده می‌شود -->
+                        </div>
+                    </div>
+                    
+                    <!-- قسمت اصلی چت -->
+                    <div class="chat-main">
+                        <div class="chat-header" id="chatHeader" style="display:none;">
+                            <div class="chat-header-avatar" id="chatHeaderAvatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="chat-header-info">
+                                <div class="chat-header-name" id="chatHeaderName"></div>
+                                <div class="chat-header-status" id="chatHeaderStatus"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="empty-chat">
+                                <div class="empty-chat-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <h3 style="color:var(--text-dark); margin-bottom:15px;">گفتگوی خود را شروع کنید</h3>
+                                <p style="color:var(--text-light); max-width:400px; line-height:1.6;">
+                                    برای شروع گفتگو، یک کاربر از لیست سمت چپ انتخاب کنید یا از صفحه کاربران با فرد مورد نظر شروع به گفتگو کنید.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container" id="chatInputContainer" style="display:none;">
+                            <div class="chat-input-wrapper">
+                                <textarea class="chat-input-textarea" id="messageInput" 
+                                          placeholder="پیام خود را بنویسید..."
+                                          oninput="autoResize(this)"
+                                          onkeydown="handleChatKeydown(event)"
+                                          rows="1"></textarea>
+                                <button class="send-button" id="sendButton" onclick="sendMessage()">
+                                    <i class="fas fa-paper-plane"></i> ارسال
+                                </button>
+                            </div>
+                            <div class="chat-input-hint">
+                                <i class="fas fa-info-circle"></i> برای ارسال می‌توانید از کلید Enter استفاده کنید (Shift+Enter برای خط جدید)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- صفحه پروفایل -->
+            <div class="page" id="profilePage">
+                <div id="profileContent">
+                    <!-- پروفایل اینجا نمایش داده می‌شود -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نوتیفیکیشن -->
+    <div class="notification-toast" id="notificationToast">
+        <i class="fas fa-bell" id="notificationIcon"></i>
+        <div>
+            <div id="notificationTitle" style="font-weight:600; margin-bottom:5px;"></div>
+            <div id="notificationMessage" style="font-size:14px; opacity:0.9;"></div>
+        </div>
+        <button onclick="hideNotification()" style="background:none; border:none; color:white; cursor:pointer; margin-right:auto;">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        // ==================== سیستم مدیریت داده‌ها ====================
+        const DataManager = {
+            usersKey: 'izheh_users_v3',
+            messagesKey: 'izheh_messages_v3',
+            currentUserKey: 'izheh_current_user_v3',
+            
+            // اعتبارسنجی شماره تلفن - نسخه اصلاح شده
+            validatePhone(phone) {
+                const clean = phone.replace(/\D/g, '');
+                
+                if (clean.length !== 11) {
+                    return { valid: false, message: 'شماره موبایل باید ۱۱ رقم باشد' };
+                }
+                
+                if (!clean.startsWith('09')) {
+                    return { valid: false, message: 'شماره موبایل باید با ۰۹ شروع شود' };
+                }
+                
+                // لیست اپراتورهای معتبر با پشتیبانی از همه انواع
+                const operators = {
+                    'همراه اول': [
+                        '0910', '0911', '0912', '0913', '0914', '0915', '0916', 
+                        '0917', '0918', '0919', '0990', '0991', '0992', '0993', 
+                        '0994', '0999'
+                    ],
+                    'ایرانسل': [
+                        '0930', '0931', '0932', '0933', '0934', '0935', '0936', 
+                        '0937', '0938', '0939', '0900', '0901', '0902', '0903', 
+                        '0904', '0905', '0941'
+                    ],
+                    'رایتل': [
+                        '0920', '0921', '0922', '0923'
+                    ],
+                    'شاتل موبایل': [
+                        '0998', '0999'
+                    ],
+                    'انارستان': [
+                        '0990', '0991', '0992', '0993', '0994'
+                    ],
+                    'تالیا': [
+                        '0932'
+                    ],
+                    'سلنت': [
+                        '0939'
+                    ]
+                };
+                
+                const prefix = clean.substring(0, 4);
+                let operator = 'نامشخص';
+                
+                for (const [opName, prefixes] of Object.entries(operators)) {
+                    if (prefixes.includes(prefix)) {
+                        operator = opName;
+                        break;
+                    }
+                }
+                
+                const formatted = `${clean.substring(0, 4)}-${clean.substring(4, 7)}-${clean.substring(7)}`;
+                
+                return {
+                    valid: true,
+                    clean: clean,
+                    formatted: formatted,
+                    operator: operator,
+                    message: `شماره ${operator} معتبر است`
+                };
+            },
+            
+            // دریافت کاربران
+            getUsers() {
+                try {
+                    const users = localStorage.getItem(this.usersKey);
+                    return users ? JSON.parse(users) : [];
+                } catch (error) {
+                    console.error('خطا در دریافت کاربران:', error);
+                    return [];
+                }
+            },
+            
+            // ذخیره کاربران
+            saveUsers(users) {
+                try {
+                    localStorage.setItem(this.usersKey, JSON.stringify(users));
+                } catch (error) {
+                    console.error('خطا در ذخیره کاربران:', error);
+                }
+            },
+            
+            // دریافت پیام‌ها
+            getMessages() {
+                try {
+                    const messages = localStorage.getItem(this.messagesKey);
+                    return messages ? JSON.parse(messages) : [];
+                } catch (error) {
+                    console.error('خطا در دریافت پیام‌ها:', error);
+                    return [];
+                }
+            },
+            
+            // ذخیره پیام‌ها
+            saveMessages(messages) {
+                try {
+                    localStorage.setItem(this.messagesKey, JSON.stringify(messages));
+                } catch (error) {
+                    console.error('خطا در ذخیره پیام‌ها:', error);
+                }
+            },
+            
+            // دریافت کاربر جاری
+            getCurrentUser() {
+                try {
+                    const user = localStorage.getItem(this.currentUserKey);
+                    return user ? JSON.parse(user) : null;
+                } catch (error) {
+                    console.error('خطا در دریافت کاربر جاری:', error);
+                    return null;
+                }
+            },
+            
+            // ذخیره کاربر جاری
+            setCurrentUser(user) {
+                try {
+                    localStorage.setItem(this.currentUserKey, JSON.stringify(user));
+                } catch (error) {
+                    console.error('خطا در ذخیره کاربر جاری:', error);
+                }
+            },
+            
+            // حذف کاربر جاری
+            clearCurrentUser() {
+                localStorage.removeItem(this.currentUserKey);
+            },
+            
+            // اضافه کردن کاربر جدید - نسخه اصلاح شده
+            addUser(userData) {
+                const users = this.getUsers();
+                
+                // اعتبارسنجی شماره
+                const phoneValidation = this.validatePhone(userData.phone);
+                if (!phoneValidation.valid) {
+                    return { success: false, message: phoneValidation.message };
+                }
+                
+                // بررسی تکراری نبودن
+                if (users.some(u => u.phone === phoneValidation.clean)) {
+                    return { success: false, message: 'این شماره موبایل قبلاً ثبت شده است' };
+                }
+                
+                // اعتبارسنجی رمز
+                if (userData.password.length < 6) {
+                    return { success: false, message: 'رمز عبور باید حداقل ۶ کاراکتر باشد' };
+                }
+                
+                // اعتبارسنجی نام
+                if (userData.name.trim().length < 3) {
+                    return { success: false, message: 'نام باید حداقل ۳ حرف باشد' };
+                }
+                
+                // ایجاد کاربر جدید
+                const newUser = {
+                    id: Date.now().toString(),
+                    name: userData.name.trim(),
+                    phone: phoneValidation.clean,
+                    formattedPhone: phoneValidation.formatted,
+                    operator: phoneValidation.operator,
+                    type: userData.type,
+                    skill: userData.skill ? userData.skill.trim() : '',
+                    password: userData.password,
+                    city: 'ایذه',
+                    description: '',
+                    experience: '',
+                    hourlyRate: '',
+                    showPhone: false, // آیا شماره نمایش داده شود؟
+                    createdAt: new Date().toISOString(),
+                    lastSeen: new Date().toISOString(),
+                    isOnline: true
+                };
+                
+                users.push(newUser);
+                this.saveUsers(users);
+                
+                return { success: true, user: newUser };
+            },
+            
+            // ورود کاربر
+            loginUser(phone, password) {
+                const users = this.getUsers();
+                const cleanPhone = phone.replace(/\D/g, '');
+                
+                const user = users.find(u => u.phone === cleanPhone && u.password === password);
+                
+                if (!user) {
+                    return { success: false, message: 'شماره موبایل یا رمز عبور اشتباه است' };
+                }
+                
+                // به‌روزرسانی وضعیت آنلاین
+                user.lastSeen = new Date().toISOString();
+                user.isOnline = true;
+                this.saveUsers(users);
+                
+                return { success: true, user: user };
+            },
+            
+            // بازیابی رمز عبور
+            recoverPassword(phone, name) {
+                const users = this.getUsers();
+                const cleanPhone = phone.replace(/\D/g, '');
+                
+                const user = users.find(u => u.phone === cleanPhone && u.name === name.trim());
+                
+                if (!user) {
+                    return { success: false, message: 'شماره موبایل یا نام مطابقت ندارد' };
+                }
+                
+                return { success: true, password: user.password };
+            },
+            
+            // اضافه کردن پیام
+            addMessage(senderId, receiverId, text) {
+                const messages = this.getMessages();
+                
+                const message = {
+                    id: Date.now().toString(),
+                    senderId: senderId,
+                    receiverId: receiverId,
+                    text: text.trim(),
+                    timestamp: new Date().toISOString(),
+                    read: false
+                };
+                
+                messages.push(message);
+                this.saveMessages(messages);
+                
+                return message;
+            },
+            
+            // دریافت پیام‌های بین دو کاربر
+            getMessagesBetween(user1Id, user2Id) {
+                const messages = this.getMessages();
+                
+                return messages
+                    .filter(msg => 
+                        (msg.senderId === user1Id && msg.receiverId === user2Id) ||
+                        (msg.senderId === user2Id && msg.receiverId === user1Id)
+                    )
+                    .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+            },
+            
+            // علامت‌گذاری پیام‌ها به عنوان خوانده شده
+            markMessagesAsRead(senderId, receiverId) {
+                const messages = this.getMessages();
+                let updated = false;
+                
+                messages.forEach(msg => {
+                    if (msg.senderId === senderId && msg.receiverId === receiverId && !msg.read) {
+                        msg.read = true;
+                        updated = true;
+                    }
+                });
+                
+                if (updated) {
+                    this.saveMessages(messages);
+                }
+                
+                return updated;
+            },
+            
+            // دریافت تعداد پیام‌های خوانده نشده
+            getUnreadCount(userId) {
+                const messages = this.getMessages();
+                return messages.filter(msg => msg.receiverId === userId && !msg.read).length;
+            },
+            
+            // دریافت تعداد پیام‌های خوانده نشده از کاربر خاص
+            getUnreadCountFromUser(currentUserId, otherUserId) {
+                const messages = this.getMessages();
+                return messages.filter(msg => 
+                    msg.senderId === otherUserId && 
+                    msg.receiverId === currentUserId && 
+                    !msg.read
+                ).length;
+            },
+            
+            // دریافت کاربران مرتبط (کسانی که چت داشته‌ایم)
+            getChatPartners(userId) {
+                const messages = this.getMessages();
+                const partnerIds = new Set();
+                
+                messages.forEach(msg => {
+                    if (msg.senderId === userId) partnerIds.add(msg.receiverId);
+                    if (msg.receiverId === userId) partnerIds.add(msg.senderId);
+                });
+                
+                const users = this.getUsers();
+                return users
+                    .filter(user => partnerIds.has(user.id) && user.id !== userId)
+                    .sort((a, b) => {
+                        const aMessages = this.getMessagesBetween(userId, a.id);
+                        const bMessages = this.getMessagesBetween(userId, b.id);
+                        
+                        if (aMessages.length === 0 && bMessages.length === 0) return 0;
+                        if (aMessages.length === 0) return 1;
+                        if (bMessages.length === 0) return -1;
+                        
+                        const aLastMsg = aMessages[aMessages.length - 1];
+                        const bLastMsg = bMessages[bMessages.length - 1];
+                        
+                        return new Date(bLastMsg.timestamp) - new Date(aLastMsg.timestamp);
+                    });
+            },
+            
+            // تغییر تنظیمات نمایش شماره
+            togglePhoneVisibility(userId, showPhone) {
+                const users = this.getUsers();
+                const userIndex = users.findIndex(u => u.id === userId);
+                
+                if (userIndex !== -1) {
+                    users[userIndex].showPhone = showPhone;
+                    this.saveUsers(users);
+                    
+                    // اگر کاربر جاری است، به‌روزرسانی کن
+                    const currentUser = this.getCurrentUser();
+                    if (currentUser && currentUser.id === userId) {
+                        currentUser.showPhone = showPhone;
+                        this.setCurrentUser(currentUser);
+                    }
+                    
+                    return true;
+                }
+                
+                return false;
+            }
+        };
+        
+        // ==================== متغیرهای سراسری ====================
+        let currentUser = null;
+        let currentChatUserId = null;
+        let currentFilter = 'all';
+        
+        // ==================== توابع کمکی ====================
+        
+        // فرمت‌دهی شماره تلفن - نسخه اصلاح شده
+        function formatPhone(input) {
+            let value = input.value.replace(/\D/g, '');
+            
+            if (value.length > 11) {
+                value = value.substring(0, 11);
+            }
+            
+            // فرمت: 0937-021-4819
+            let formatted = '';
+            if (value.length > 0) {
+                formatted = value;
+                if (value.length > 4) {
+                    formatted = value.substring(0, 4) + '-' + value.substring(4);
+                }
+                if (value.length > 7) {
+                    formatted = formatted.substring(0, 8) + '-' + formatted.substring(8);
+                }
+            }
+            
+            input.value = formatted;
+        }
+        
+        // نمایش نوتیفیکیشن
+        function showNotification(title, message, type = 'info') {
+            const toast = document.getElementById('notificationToast');
+            const icon = document.getElementById('notificationIcon');
+            const titleEl = document.getElementById('notificationTitle');
+            const messageEl = document.getElementById('notificationMessage');
+            
+            // تنظیم آیکون بر اساس نوع
+            const icons = {
+                'success': 'fas fa-check-circle',
+                'error': 'fas fa-exclamation-circle',
+                'warning': 'fas fa-exclamation-triangle',
+                'info': 'fas fa-info-circle'
+            };
+            
+            icon.className = icons[type] || icons.info;
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+            
+            // حذف کلاس‌های قبلی
+            toast.className = 'notification-toast ' + type;
+            toast.classList.add('show');
+            
+            // پنهان کردن خودکار بعد از 5 ثانیه
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+        
+        // پنهان کردن نوتیفیکیشن
+        function hideNotification() {
+            document.getElementById('notificationToast').classList.remove('show');
+        }
+        
+        // نمایش خطا در فرم
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = message;
+                element.style.display = 'block';
+                
+                // اضافه کردن کلاس error به input والد
+                const input = element.parentElement.querySelector('.form-control');
+                if (input) {
+                    input.classList.add('error');
+                }
+            }
+        }
+        
+        // پنهان کردن خطاها
+        function hideErrors() {
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            document.querySelectorAll('.form-control.error').forEach(el => {
+                el.classList.remove('error');
+            });
+        }
+        
+        // تنظیم ارتفاع خودکار برای textarea
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 150) + 'px';
+        }
+        
+        // ==================== مدیریت احراز هویت ====================
+        
+        // تغییر بین تب‌های احراز هویت
+        function showAuthTab(tab) {
+            hideErrors();
+            document.getElementById('recoverySuccess').style.display = 'none';
+            
+            // تنظیم active tab
+            document.querySelectorAll('.auth-tab').forEach((t, index) => {
+                t.classList.remove('active');
+                if ((tab === 'login' && index === 0) || 
+                    (tab === 'register' && index === 1) || 
+                    (tab === 'forgot' && index === 2)) {
+                    t.classList.add('active');
+                }
+            });
+            
+            // نمایش فرم مربوطه
+            document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+            document.getElementById('forgotForm').style.display = tab === 'forgot' ? 'block' : 'none';
+        }
+        
+        // ثبت‌نام - نسخه اصلاح شده
+        function register() {
+            hideErrors();
+            
+            const name = document.getElementById('registerName').value.trim();
+            const phone = document.getElementById('registerPhone').value;
+            const type = document.getElementById('registerType').value;
+            const skill = document.getElementById('registerSkill').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            // اعتبارسنجی
+            let isValid = true;
+            
+            if (!name || name.length < 3) {
+                showError('registerNameError', 'لطفاً نام کامل خود را وارد کنید (حداقل ۳ حرف)');
+                isValid = false;
+            }
+            
+            if (!phone) {
+                showError('registerPhoneError', 'لطفاً شماره موبایل را وارد کنید');
+                isValid = false;
+            } else {
+                const phoneValidation = DataManager.validatePhone(phone);
+                if (!phoneValidation.valid) {
+                    showError('registerPhoneError', phoneValidation.message);
+                    isValid = false;
+                }
+            }
+            
+            if (!password) {
+                showError('registerPasswordError', 'لطفاً رمز عبور را وارد کنید');
+                isValid = false;
+            } else if (password.length < 6) {
+                showError('registerPasswordError', 'رمز عبور باید حداقل ۶ کاراکتر باشد');
+                isValid = false;
+            }
+            
+            if (!confirmPassword) {
+                showError('registerConfirmPasswordError', 'لطفاً تکرار رمز عبور را وارد کنید');
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                showError('registerConfirmPasswordError', 'رمز عبور و تکرار آن مطابقت ندارند');
+                isValid = false;
+            }
+            
+            // اعتبارسنجی تخصص برای کارگران
+            if (type === 'worker' && (!skill || skill.length < 2)) {
+                document.getElementById('registerSkill').classList.add('error');
+                showNotification('توجه', 'برای حساب کارگری، لطفاً تخصص خود را وارد کنید', 'warning');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // ایجاد کاربر
+            const result = DataManager.addUser({
+                name,
+                phone,
+                type,
+                skill,
+                password
+            });
+            
+            if (result.success) {
+                showNotification('ثبت‌نام موفق', `حساب کاربری ${result.user.name} با موفقیت ایجاد شد`, 'success');
+                DataManager.setCurrentUser(result.user);
+                currentUser = result.user;
+                initializeApp();
+            } else {
+                showNotification('خطا در ثبت‌نام', result.message, 'error');
+            }
+        }
+        
+        // ورود
+        function login() {
+            hideErrors();
+            
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!phone) {
+                showError('loginPhoneError', 'لطفاً شماره موبایل را وارد کنید');
+                return;
+            }
+            
+            if (!password) {
+                showError('loginPasswordError', 'لطفاً رمز عبور را وارد کنید');
+                return;
+            }
+            
+            const result = DataManager.loginUser(phone, password);
+            
+            if (result.success) {
+                showNotification('ورود موفق', `خوش آمدید ${result.user.name}`, 'success');
+                DataManager.setCurrentUser(result.user);
+                currentUser = result.user;
+                initializeApp();
+            } else {
+                showNotification('خطا در ورود', result.message, 'error');
+            }
+        }
+        
+        // بازیابی رمز عبور
+        function recoverPassword() {
+            hideErrors();
+            
+            const phone = document.getElementById('forgotPhone').value;
+            const name = document.getElementById('forgotName').value.trim();
+            
+            if (!phone) {
+                showError('forgotPhoneError', 'لطفاً شماره موبایل را وارد کنید');
+                return;
+            }
+            
+            if (!name) {
+                showError('forgotNameError', 'لطفاً نام خود را وارد کنید');
+                return;
+            }
+            
+            const result = DataManager.recoverPassword(phone, name);
+            
+            if (result.success) {
+                document.getElementById('recoveredPassword').textContent = result.password;
+                document.getElementById('recoverySuccess').style.display = 'block';
+                showNotification('بازیابی موفق', 'رمز عبور شما با موفقیت بازیابی شد', 'success');
+            } else {
+                showNotification('خطا در بازیابی', result.message, 'error');
+            }
+        }
+        
+        // خروج
+        function logout() {
+            if (currentUser) {
+                // به‌روزرسانی وضعیت آفلاین
+                const users = DataManager.getUsers();
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex].isOnline = false;
+                    users[userIndex].lastSeen = new Date().toISOString();
+                    DataManager.saveUsers(users);
+                }
+            }
+            
+            DataManager.clearCurrentUser();
+            currentUser = null;
+            document.getElementById('appContainer').style.display = 'none';
+            document.getElementById('authPage').style.display = 'flex';
+            showAuthTab('login');
+            showNotification('خروج موفق', 'با موفقیت از حساب کاربری خارج شدید', 'info');
+        }
+        
+        // ==================== برنامه اصلی ====================
+        
+        // راه‌اندازی برنامه
+        function initializeApp() {
+            currentUser = DataManager.getCurrentUser();
+            
+            if (!currentUser) {
+                document.getElementById('authPage').style.display = 'flex';
+                document.getElementById('appContainer').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('authPage').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            
+            // به‌روزرسانی اطلاعات کاربر
+            updateUserInfo();
+            
+            // به‌روزرسانی آمار
+            updateStats();
+            
+            // بارگذاری کاربران
+            loadUsers();
+            
+            // بارگذاری لیست گفتگوها
+            loadChatList();
+            
+            // به‌روزرسانی نوتیفیکیشن‌ها
+            updateNotifications();
+            
+            // پاک کردن فرم‌ها
+            document.getElementById('loginPhone').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('registerName').value = '';
+            document.getElementById('registerPhone').value = '';
+            document.getElementById('registerSkill').value = '';
+            document.getElementById('registerPassword').value = '';
+            document.getElementById('registerConfirmPassword').value = '';
+            document.getElementById('forgotPhone').value = '';
+            document.getElementById('forgotName').value = '';
+        }
+        
+        // به‌روزرسانی اطلاعات کاربر
+        function updateUserInfo() {
+            if (!currentUser) return;
+            
+            const isWorker = currentUser.type === 'worker';
+            const icon = isWorker ? 'hard-hat' : 'briefcase';
+            const typeText = isWorker ? 'کارگر' : 'کارفرما';
+            
+            document.getElementById('currentUserInfo').innerHTML = `
+                <div style="display:flex; align-items:center; gap:15px;">
+                    <div class="user-avatar" style="background:${isWorker ? 'rgba(52, 152, 219, 0.3)' : 'rgba(231, 126, 34, 0.3)'};">
+                        <i class="fas fa-${icon}" style="color:${isWorker ? '#3498db' : '#e67e22'};"></i>
+                    </div>
+                    <div style="text-align:right; color:white;">
+                        <strong>${currentUser.name}</strong>
+                        <div style="font-size:12px; opacity:0.9;">${typeText} - ${currentUser.city}</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // به‌روزرسانی آمار
+        function updateStats() {
+            const users = DataManager.getUsers();
+            const workers = users.filter(u => u.type === 'worker');
+            const employers = users.filter(u => u.type === 'employer');
+            const messages = DataManager.getMessages();
+            
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('totalWorkers').textContent = workers.length;
+            document.getElementById('totalEmployers').textContent = employers.length;
+            document.getElementById('totalMessages').textContent = messages.length;
+        }
+        
+        // به‌روزرسانی نوتیفیکیشن‌ها
+        function updateNotifications() {
+            if (!currentUser) return;
+            
+            // تعداد پیام‌های خوانده نشده
+            const unreadCount = DataManager.getUnreadCount(currentUser.id);
+            const chatBadge = document.getElementById('chatBadge');
+            
+            if (unreadCount > 0) {
+                chatBadge.textContent = unreadCount;
+                chatBadge.style.display = 'flex';
+            } else {
+                chatBadge.style.display = 'none';
+            }
+            
+            // تعداد کاربران جدید آنلاین
+            const users = DataManager.getUsers();
+            const onlineCount = users.filter(u => u.id !== currentUser.id && u.isOnline).length;
+            const usersBadge = document.getElementById('usersBadge');
+            
+            if (onlineCount > 0) {
+                usersBadge.textContent = onlineCount;
+                usersBadge.style.display = 'flex';
+            } else {
+                usersBadge.style.display = 'none';
+            }
+        }
+        
+        // ==================== صفحه کاربران ====================
+        
+        // بارگذاری کاربران
+        function loadUsers(searchTerm = '') {
+            if (!currentUser) return;
+            
+            const users = DataManager.getUsers();
+            
+            // فیلتر کردن کاربر جاری و اعمال فیلتر
+            let filteredUsers = users.filter(user => user.id !== currentUser.id);
+            
+            // اعمال فیلتر
+            if (currentFilter === 'worker') {
+                filteredUsers = filteredUsers.filter(user => user.type === 'worker');
+            } else if (currentFilter === 'employer') {
+                filteredUsers = filteredUsers.filter(user => user.type === 'employer');
+            } else if (currentFilter === 'online') {
+                filteredUsers = filteredUsers.filter(user => user.isOnline);
+            }
+            
+            // اعمال جستجو
+            if (searchTerm) {
+                searchTerm = searchTerm.toLowerCase();
+                filteredUsers = filteredUsers.filter(user => 
+                    user.name.toLowerCase().includes(searchTerm) ||
+                    (user.skill && user.skill.toLowerCase().includes(searchTerm)) ||
+                    user.city.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            const usersList = document.getElementById('usersList');
+            usersList.innerHTML = '';
+            
+            if (filteredUsers.length === 0) {
+                usersList.innerHTML = `
+                    <div style="grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--text-light);">
+                        <i class="fas fa-users" style="font-size:60px; color:#e0e6ed; margin-bottom:20px;"></i>
+                        <h3 style="color:var(--text-dark); margin-bottom:10px;">کاربری یافت نشد</h3>
+                        <p>هیچ کاربری با مشخصات جستجو شده پیدا نشد.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredUsers.forEach(user => {
+                const isWorker = user.type === 'worker';
+                const hasUnread = DataManager.getUnreadCountFromUser(currentUser.id, user.id) > 0;
+                
+                const userCard = document.createElement('div');
+                userCard.className = `user-card ${hasUnread ? 'has-unread' : ''}`;
+                userCard.onclick = () => viewUserProfile(user.id);
+                
+                userCard.innerHTML = `
+                    <div class="user-header">
+                        <div class="user-avatar-card ${isWorker ? 'worker-avatar' : 'employer-avatar'}">
+                            <i class="fas fa-${isWorker ? 'hard-hat' : 'briefcase'}"></i>
+                        </div>
+                        <div class="user-info">
+                            <div class="user-name">${user.name}</div>
+                            <div class="user-type ${isWorker ? 'worker-type' : 'employer-type'}">
+                                ${isWorker ? 'کارگر' : 'کارفرما'}
+                            </div>
+                            <div class="user-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-map-marker-alt"></i> ${user.city}
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas ${user.isOnline ? 'fa-circle online-dot' : 'fa-circle'}"></i> 
+                                    ${user.isOnline ? 'آنلاین' : 'آفلاین'}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${user.skill ? `
+                    <div class="user-skills">
+                        <span class="skill-tag">${user.skill}</span>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="user-actions">
+                        <button class="btn btn-secondary" onclick="event.stopPropagation(); viewUserProfile('${user.id}')">
+                            <i class="fas fa-eye"></i> مشاهده
+                        </button>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); startChat('${user.id}')">
+                            <i class="fas fa-comment"></i> گفتگو
+                        </button>
+                    </div>
+                `;
+                
+                usersList.appendChild(userCard);
+            });
+        }
+        
+        // جستجوی کاربران
+        function searchUsers() {
+            const searchTerm = document.getElementById('searchInput').value;
+            loadUsers(searchTerm);
+        }
+        
+        // فیلتر کردن کاربران
+        function filterUsers(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            loadUsers(document.getElementById('searchInput').value);
+        }
+        
+        // ==================== صفحه پروفایل ====================
+        
+        // مشاهده پروفایل کاربر
+        function viewUserProfile(userId) {
+            if (!currentUser) return;
+            
+            const users = DataManager.getUsers();
+            const user = users.find(u => u.id === userId);
+            
+            if (!user) return;
+            
+            const isWorker = user.type === 'worker';
+            const isCurrentUser = user.id === currentUser.id;
+            
+            // تعداد پیام‌های بین کاربر جاری و این کاربر
+            const messages = DataManager.getMessagesBetween(currentUser.id, userId);
+            
+            let profileHTML = `
+                <div class="profile-header">
+                    <div class="profile-avatar-large ${isWorker ? 'worker-avatar' : 'employer-avatar'}">
+                        <i class="fas fa-${isWorker ? 'hard-hat' : 'briefcase'}"></i>
+                    </div>
+                    <div class="profile-name">${user.name}</div>
+                    <div class="user-type ${isWorker ? 'worker-type' : 'employer-type'}" style="font-size:16px; padding:8px 25px;">
+                        ${isWorker ? 'کارگر' : 'کارفرما'} - ${user.city}
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <div class="stat-number">${messages.length}</div>
+                            <div class="stat-label">پیام رد و بدل شده</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="stat-number">${user.isOnline ? 'آنلاین' : 'آفلاین'}</div>
+                            <div class="stat-label">وضعیت</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="stat-number">${new Date(user.createdAt).toLocaleDateString('fa-IR')}</div>
+                            <div class="stat-label">عضویت از</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top:25px;">
+                        <button class="btn btn-primary" onclick="startChat('${user.id}')" style="margin-right:10px;">
+                            <i class="fas fa-comment"></i> گفتگو
+                        </button>
+                        ${!isCurrentUser ? `
+                        <button class="btn btn-secondary" onclick="togglePhoneVisibility('${user.id}')">
+                            <i class="fas fa-phone"></i> ${user.showPhone ? 'مخفی کردن شماره' : 'نمایش شماره'}
+                        </button>
+                        ` : ''}
+                    </div>
+                </div>
+                
+                <div class="profile-details">
+                    <div class="details-grid">
+                        <div class="detail-section">
+                            <h3><i class="fas fa-info-circle"></i> اطلاعات شخصی</h3>
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-user"></i> نام کامل
+                                </div>
+                                <div class="detail-value">${user.name}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-map-marker-alt"></i> شهر
+                                </div>
+                                <div class="detail-value">${user.city}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-calendar-alt"></i> عضویت از
+                                </div>
+                                <div class="detail-value">${new Date(user.createdAt).toLocaleDateString('fa-IR')}</div>
+                            </div>
+                            ${user.showPhone || isCurrentUser ? `
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-mobile-alt"></i> شماره موبایل
+                                </div>
+                                <div class="detail-value">${user.formattedPhone} (${user.operator})</div>
+                            </div>
+                            ` : `
+                            <div class="privacy-note">
+                                <i class="fas fa-lock"></i> شماره موبایل این کاربر خصوصی است. برای مشاهده باید اجازه دهید.
+                            </div>
+                            `}
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h3><i class="fas fa-briefcase"></i> اطلاعات حرفه‌ای</h3>
+                            ${user.skill ? `
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-tools"></i> تخصص
+                                </div>
+                                <div class="detail-value">${user.skill}</div>
+                            </div>
+                            ` : ''}
+                            ${user.experience ? `
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-history"></i> سابقه کار
+                                </div>
+                                <div class="detail-value">${user.experience}</div>
+                            </div>
+                            ` : ''}
+                            ${user.hourlyRate ? `
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-money-bill-wave"></i> دستمزد ساعتی
+                                </div>
+                                <div class="detail-value">${user.hourlyRate}</div>
+                            </div>
+                            ` : ''}
+                            ${isCurrentUser ? `
+                            <div class="detail-item" style="margin-top:20px;">
+                                <button class="btn btn-secondary" onclick="editProfile()">
+                                    <i class="fas fa-edit"></i> ویرایش اطلاعات
+                                </button>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                    
+                    ${user.description ? `
+                    <div style="margin-top:30px; background:#f8fafc; padding:25px; border-radius:15px; border:1px solid var(--border);">
+                        <h3 style="color:var(--text-dark); margin-bottom:15px; display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-file-alt"></i> توضیحات
+                        </h3>
+                        <p style="color:var(--text-dark); line-height:1.8;">${user.description}</p>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            document.getElementById('profileContent').innerHTML = profileHTML;
+            showPage('profile');
+        }
+        
+        // تغییر وضعیت نمایش شماره
+        function togglePhoneVisibility(userId) {
+            const users = DataManager.getUsers();
+            const user = users.find(u => u.id === userId);
+            
+            if (!user) return;
+            
+            const newStatus = !user.showPhone;
+            DataManager.togglePhoneVisibility(userId, newStatus);
+            
+            // بارگذاری مجدد پروفایل
+            viewUserProfile(userId);
+            
+            showNotification(
+                'تنظیمات حریم خصوصی',
+                `نمایش شماره موبایل ${newStatus ? 'فعال' : 'غیرفعال'} شد`,
+                'info'
+            );
+        }
+        
+        // ویرایش پروفایل
+        function editProfile() {
+            if (!currentUser) return;
+            
+            const newDescription = prompt('توضیحات جدید خود را وارد کنید:', currentUser.description || '');
+            if (newDescription === null) return;
+            
+            const newSkill = prompt('تخصص جدید خود را وارد کنید:', currentUser.skill || '');
+            if (newSkill === null) return;
+            
+            const newExperience = prompt('سابقه کار خود را وارد کنید (مثال: ۵ سال):', currentUser.experience || '');
+            if (newExperience === null) return;
+            
+            const newHourlyRate = prompt('دستمزد ساعتی خود را وارد کنید (مثال: ۱۰۰,۰۰۰ تومان):', currentUser.hourlyRate || '');
+            if (newHourlyRate === null) return;
+            
+            const users = DataManager.getUsers();
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex !== -1) {
+                users[userIndex].description = newDescription;
+                users[userIndex].skill = newSkill;
+                users[userIndex].experience = newExperience;
+                users[userIndex].hourlyRate = newHourlyRate;
+                DataManager.saveUsers(users);
+                
+                currentUser = users[userIndex];
+                DataManager.setCurrentUser(currentUser);
+                
+                viewUserProfile(currentUser.id);
+                showNotification('ویرایش موفق', 'پروفایل شما با موفقیت به‌روزرسانی شد', 'success');
+            }
+        }
+        
+        // ==================== صفحه گفتگوها ====================
+        
+        // بارگذاری لیست گفتگوها
+        function loadChatList() {
+            if (!currentUser) return;
+            
+            const chatPartners = DataManager.getChatPartners(currentUser.id);
+            const chatList = document.getElementById('chatList');
+            chatList.innerHTML = '';
+            
+            if (chatPartners.length === 0) {
+                chatList.innerHTML = `
+                    <div style="padding:40px 20px; text-align:center; color:var(--text-light);">
+                        <i class="fas fa-comment-slash" style="font-size:48px; color:#e0e6ed; margin-bottom:20px;"></i>
+                        <h3 style="color:var(--text-dark); margin-bottom:10px;">گفتگویی ندارید</h3>
+                        <p>شما هنوز با هیچ کاربری گفتگو نکرده‌اید.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            chatPartners.forEach(partner => {
+                const messages = DataManager.getMessagesBetween(currentUser.id, partner.id);
+                const lastMessage = messages.length > 0 ? messages[messages.length - 1] : null;
+                const unreadCount = DataManager.getUnreadCountFromUser(currentUser.id, partner.id);
+                const isActive = partner.id === currentChatUserId;
+                
+                const chatItem = document.createElement('div');
+                chatItem.className = `chat-item ${isActive ? 'active' : ''} ${unreadCount > 0 ? 'unread' : ''}`;
+                chatItem.onclick = () => loadChat(partner.id);
+                
+                const preview = lastMessage ? 
+                    (lastMessage.senderId === currentUser.id ? 'شما: ' : '') + 
+                    (lastMessage.text.length > 30 ? lastMessage.text.substring(0, 30) + '...' : lastMessage.text) : 
+                    'هنوز پیامی رد و بدل نشده';
+                
+                const time = lastMessage ? 
+                    new Date(lastMessage.timestamp).toLocaleTimeString('fa-IR', {hour: '2-digit', minute: '2-digit'}) : 
+                    '';
+                
+                chatItem.innerHTML = `
+                    <div class="chat-item-header">
+                        <div class="chat-item-avatar ${partner.type === 'worker' ? 'worker-avatar' : 'employer-avatar'}">
+                            <i class="fas fa-${partner.type === 'worker' ? 'hard-hat' : 'briefcase'}"></i>
+                        </div>
+                        <div class="chat-item-info">
+                            <div class="chat-item-name">${partner.name}</div>
+                            <div class="chat-item-preview">${preview}</div>
+                        </div>
+                        <div class="chat-item-time">${time}</div>
+                    </div>
+                    ${unreadCount > 0 ? `
+                    <div style="position:absolute; top:15px; left:15px; background:var(--primary); color:white; font-size:11px; padding:2px 8px; border-radius:10px;">
+                        ${unreadCount}
+                    </div>
+                    ` : ''}
+                `;
+                
+                chatList.appendChild(chatItem);
+            });
+        }
+        
+        // جستجو در گفتگوها
+        function searchChats() {
+            const searchTerm = document.getElementById('chatSearch').value.toLowerCase();
+            const chatItems = document.querySelectorAll('.chat-item');
+            
+            chatItems.forEach(item => {
+                const userName = item.querySelector('.chat-item-name').textContent.toLowerCase();
+                const userPreview = item.querySelector('.chat-item-preview').textContent.toLowerCase();
+                
+                if (userName.includes(searchTerm) || userPreview.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // بارگذاری چت
+        function loadChat(userId) {
+            if (!currentUser || !userId) {
+                resetChat();
+                return;
+            }
+            
+            const users = DataManager.getUsers();
+            const user = users.find(u => u.id === userId);
+            
+            if (!user) {
+                resetChat();
+                return;
+            }
+            
+            currentChatUserId = userId;
+            
+            // علامت‌گذاری پیام‌ها به عنوان خوانده شده
+            DataManager.markMessagesAsRead(userId, currentUser.id);
+            
+            // به‌روزرسانی هدر چت
+            const isWorker = user.type === 'worker';
+            document.getElementById('chatHeader').style.display = 'flex';
+            document.getElementById('chatHeaderAvatar').innerHTML = `<i class="fas fa-${isWorker ? 'hard-hat' : 'briefcase'}"></i>`;
+            document.getElementById('chatHeaderName').textContent = user.name;
+            document.getElementById('chatHeaderStatus').innerHTML = `
+                <span class="online-dot"></span> ${user.isOnline ? 'آنلاین' : 'آفلاین'} - ${isWorker ? 'کارگر' : 'کارفرما'}
+            `;
+            
+            // فعال کردن ورودی
+            document.getElementById('chatInputContainer').style.display = 'block';
+            document.getElementById('messageInput').disabled = false;
+            document.getElementById('sendButton').disabled = false;
+            document.getElementById('messageInput').focus();
+            
+            // بارگذاری پیام‌ها
+            const messages = DataManager.getMessagesBetween(currentUser.id, userId);
+            displayMessages(messages);
+            
+            // هایلایت کردن آیتم فعال در لیست
+            document.querySelectorAll('.chat-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // پیدا کردن و هایلایت کردن آیتم مربوطه
+            const chatItems = document.querySelectorAll('.chat-item');
+            for (let item of chatItems) {
+                if (item.querySelector('.chat-item-name').textContent === user.name) {
+                    item.classList.add('active');
+                    break;
+                }
+            }
+            
+            // به‌روزرسانی نوتیفیکیشن‌ها
+            updateNotifications();
+            loadChatList();
+        }
+        
+        // نمایش پیام‌ها
+        function displayMessages(messages) {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+            
+            if (messages.length === 0) {
+                chatMessages.innerHTML = `
+                    <div class="empty-chat">
+                        <div class="empty-chat-icon">
+                            <i class="fas fa-comment-slash"></i>
+                        </div>
+                        <h3 style="color:var(--text-dark); margin-bottom:15px;">گفتگوی جدید</h3>
+                        <p style="color:var(--text-light); max-width:400px; line-height:1.6;">
+                            شما هنوز با این کاربر پیامی رد و بدل نکرده‌اید.<br>
+                            اولین پیام را شما ارسال کنید!
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // گروه‌بندی پیام‌ها بر اساس تاریخ
+            const groupedMessages = groupMessagesByDate(messages);
+            
+            Object.keys(groupedMessages).forEach(date => {
+                // افزودن تاریخ
+                const dateHeader = document.createElement('div');
+                dateHeader.style.cssText = `
+                    text-align: center;
+                    margin: 20px 0;
+                    color: var(--text-light);
+                    font-size: 13px;
+                    position: relative;
+                `;
+                dateHeader.innerHTML = `
+                    <span style="background: #f8fafc; padding: 5px 15px; border-radius: 15px; border: 1px solid var(--border);">
+                        ${date}
+                    </span>
+                `;
+                chatMessages.appendChild(dateHeader);
+                
+                // افزودن پیام‌های آن روز
+                groupedMessages[date].forEach(msg => {
+                    const isSent = msg.senderId === currentUser.id;
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `message ${isSent ? 'sent' : 'received'}`;
+                    
+                    const time = new Date(msg.timestamp).toLocaleTimeString('fa-IR', {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    
+                    messageDiv.innerHTML = `
+                        <div class="message-text">${msg.text}</div>
+                        <div class="message-time">${time}</div>
+                    `;
+                    
+                    chatMessages.appendChild(messageDiv);
+                });
+            });
+            
+            // اسکرول به پایین
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // گروه‌بندی پیام‌ها بر اساس تاریخ
+        function groupMessagesByDate(messages) {
+            const groups = {};
+            
+            messages.forEach(msg => {
+                const date = new Date(msg.timestamp).toLocaleDateString('fa-IR');
+                if (!groups[date]) {
+                    groups[date] = [];
+                }
+                groups[date].push(msg);
+            });
+            
+            return groups;
+        }
+        
+        // بازنشانی چت
+        function resetChat() {
+            currentChatUserId = null;
+            document.getElementById('chatHeader').style.display = 'none';
+            document.getElementById('chatInputContainer').style.display = 'none';
+            document.getElementById('chatMessages').innerHTML = `
+                <div class="empty-chat">
+                    <div class="empty-chat-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 style="color:var(--text-dark); margin-bottom:15px;">گفتگوی خود را شروع کنید</h3>
+                    <p style="color:var(--text-light); max-width:400px; line-height:1.6;">
+                        برای شروع گفتگو، یک کاربر از لیست سمت چپ انتخاب کنید یا از صفحه کاربران با فرد مورد نظر شروع به گفتگو کنید.
+                    </p>
+                </div>
+            `;
+            
+            // حذف هایلایت از همه آیتم‌ها
+            document.querySelectorAll('.chat-item').forEach(item => {
+                item.classList.remove('active');
+            });
+        }
+        
+        // مدیریت کلیدها در چت
+        function handleChatKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+        
+        // ارسال پیام
+        function sendMessage() {
+            if (!currentUser || !currentChatUserId) return;
+            
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // اضافه کردن پیام
+            DataManager.addMessage(currentUser.id, currentChatUserId, message);
+            
+            // بارگذاری مجدد پیام‌ها
+            const messages = DataManager.getMessagesBetween(currentUser.id, currentChatUserId);
+            displayMessages(messages);
+            
+            // پاک کردن ورودی
+            input.value = '';
+            input.style.height = 'auto';
+            input.focus();
+            
+            // ارسال نوتیفیکیشن
+            showNotification('پیام ارسال شد', 'پیام شما با موفقیت ارسال شد', 'success');
+            
+            // به‌روزرسانی آمار و لیست
+            updateStats();
+            loadChatList();
+        }
+        
+        // شروع گفتگو
+        function startChat(userId) {
+            showPage('chat');
+            setTimeout(() => {
+                loadChat(userId);
+            }, 100);
+        }
+        
+        // ==================== مدیریت صفحات ====================
+        
+        function showPage(pageName) {
+            // مخفی کردن همه صفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // غیرفعال کردن همه تب‌ها
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // نمایش صفحه درخواستی
+            document.getElementById(pageName + 'Page').classList.add('active');
+            
+            // فعال کردن تب مربوطه
+            const tabIndex = {
+                'home': 0,
+                'users': 1,
+                'chat': 2,
+                'profile': 3
+            }[pageName];
+            
+            if (tabIndex !== undefined) {
+                document.querySelectorAll('.nav-tab')[tabIndex].classList.add('active');
+            }
+            
+            // بارگذاری مجدد داده‌ها
+            if (pageName === 'users') {
+                searchUsers();
+            } else if (pageName === 'profile') {
+                if (currentUser) {
+                    viewUserProfile(currentUser.id);
+                }
+            } else if (pageName === 'chat') {
+                loadChatList();
+                updateNotifications();
+            }
+        }
+        
+        // ==================== راه‌اندازی اولیه ====================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // راه‌اندازی برنامه
+            initializeApp();
+            
+            // به‌روزرسانی وضعیت آنلاین هر 30 ثانیه
+            setInterval(() => {
+                if (currentUser) {
+                    const users = DataManager.getUsers();
+                    const userIndex = users.findIndex(u => u.id === currentUser.id);
+                    if (userIndex !== -1) {
+                        users[userIndex].lastSeen = new Date().toISOString();
+                        users[userIndex].isOnline = true;
+                        DataManager.saveUsers(users);
+                    }
+                    
+                    updateNotifications();
+                }
+            }, 30000);
+        });
+        
+        // رویداد قبل از بستن صفحه
+        window.addEventListener('beforeunload', function() {
+            if (currentUser) {
+                const users = DataManager.getUsers();
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex].isOnline = false;
+                    users[userIndex].lastSeen = new Date().toISOString();
+                    DataManager.saveUsers(users);
+                }
+            }
+        });
+    </script>
+</body>
+  </html>
